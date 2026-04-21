@@ -1,0 +1,51 @@
+<!-- ============================================================
+     ajouter.html — Formulaire pour ajouter un nouvel étudiant
+     ============================================================ -->
+{% extends "base.html" %}
+
+{% block title %}Ajouter un étudiant{% endblock %}
+
+{% block content %}
+<h1>Ajouter un étudiant</h1>
+
+<!--
+    action=""      : envoie le formulaire à la même URL (/ajouter)
+    method="POST"  : les données sont envoyées dans le corps de la requête (pas dans l'URL)
+    Si method="GET" les données apparaîtraient dans l'URL → mauvaise pratique pour des données sensibles
+-->
+<form action="" method="POST" class="form-card">
+
+    <div class="form-group">
+        <label for="nom">Nom</label>
+        <!-- name="nom" doit correspondre à request.form["nom"] dans app.py -->
+        <input type="text" id="nom" name="nom" placeholder="Ex: Alaoui" required>
+    </div>
+
+    <div class="form-group">
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Ex: Youssef" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Ex: y.alaoui@encg.ma" required>
+    </div>
+
+    <div class="form-group">
+        <label for="niveau">Niveau</label>
+        <select id="niveau" name="niveau" required>
+            <option value="">-- Choisir --</option>
+            <option value="1ère année">1ère année</option>
+            <option value="2ème année">2ème année</option>
+            <option value="3ème année">3ème année</option>
+            <option value="Master">Master</option>
+        </select>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-submit">Enregistrer</button>
+        <a href="{{ url_for('index') }}" class="btn-cancel">Annuler</a>
+    </div>
+
+</form>
+{% endblock %}

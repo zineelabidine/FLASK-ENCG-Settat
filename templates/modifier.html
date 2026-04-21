@@ -1,0 +1,49 @@
+<!-- ============================================================
+     modifier.html — Formulaire de modification d'un étudiant
+     ============================================================
+     Identique à ajouter.html, mais les champs sont pré-remplis
+     avec les données existantes grâce à value="{{ etudiant['...'] }}"
+-->
+{% extends "base.html" %}
+
+{% block title %}Modifier un étudiant{% endblock %}
+
+{% block content %}
+<h1>Modifier un étudiant</h1>
+
+<form action="" method="POST" class="form-card">
+
+    <div class="form-group">
+        <label for="nom">Nom</label>
+        <!-- value="..." pré-remplit le champ avec la valeur actuelle -->
+        <input type="text" id="nom" name="nom" value="{{ etudiant['nom'] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" value="{{ etudiant['prenom'] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ etudiant['email'] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="niveau">Niveau</label>
+        <select id="niveau" name="niveau" required>
+            <option value="">-- Choisir --</option>
+            <!-- "selected" marque l'option qui correspond au niveau actuel -->
+            {% for n in ["1ère année", "2ème année", "3ème année", "Master"] %}
+                <option value="{{ n }}" {% if etudiant['niveau'] == n %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-submit">Enregistrer les modifications</button>
+        <a href="{{ url_for('index') }}" class="btn-cancel">Annuler</a>
+    </div>
+
+</form>
+{% endblock %}

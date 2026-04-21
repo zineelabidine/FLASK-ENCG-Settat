@@ -1,0 +1,51 @@
+<!-- ============================================================
+     index.html — Page d'accueil : liste de tous les étudiants
+     ============================================================
+     "extends" signifie : utilise base.html comme squelette
+     et remplace ses "blocks" par notre contenu.
+-->
+{% extends "base.html" %}
+
+{% block title %}Liste des étudiants{% endblock %}
+
+{% block content %}
+<h1>Liste des étudiants</h1>
+
+<!-- Condition Jinja2 : if etudiants -->
+{% if etudiants %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Niveau</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Boucle Jinja2 sur la liste passée depuis app.py -->
+            {% for e in etudiants %}
+            <tr>
+                <td>{{ e["id"] }}</td>
+                <td>{{ e["nom"] }}</td>
+                <td>{{ e["prenom"] }}</td>
+                <td>{{ e["email"] }}</td>
+                <td><span class="badge">{{ e["niveau"] }}</span></td>
+                <td>
+                    <!-- url_for génère /modifier/<id> dynamiquement -->
+                    <a href="{{ url_for('modifier', id=e['id']) }}" class="btn-edit">Modifier</a>
+                    <a href="{{ url_for('supprimer', id=e['id']) }}"
+                       class="btn-delete"
+                       onclick="return confirm('Supprimer cet étudiant ?')">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <!-- Affiché quand la liste est vide -->
+    <p class="empty">Aucun étudiant enregistré. <a href="{{ url_for('ajouter') }}">Ajouter le premier</a>.</p>
+{% endif %}
+{% endblock %}

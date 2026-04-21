@@ -1,0 +1,41 @@
+<!-- ============================================================
+     base.html — Template de base (layout commun à toutes les pages)
+     ============================================================
+     Jinja2 est le moteur de templates de Flask.
+     [variable]         : affiche une variable Python
+     [tag]              : logique (if, for, block...)
+     [block nom]        : zone que les pages enfants peuvent remplacer
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- [block title] sera remplacé par le titre de chaque page -->
+    <title>{% block title %}ENCG — Gestion Étudiants{% endblock %}</title>
+
+    <!-- Lien vers notre CSS dans le dossier static/ -->
+    <!-- url_for('static', filename='style.css') génère le bon chemin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Barre de navigation commune à toutes les pages -->
+    <nav>
+        <span class="brand">ENCG — Flask + SQLite</span>
+        <a href="{{ url_for('index') }}">Liste des étudiants</a>
+        <a href="{{ url_for('ajouter') }}">+ Ajouter</a>
+    </nav>
+
+    <main>
+        <!-- [block content] est remplacé par le contenu de chaque page enfant -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Cours Introduction Flask — ENCG</p>
+    </footer>
+
+</body>
+</html>
